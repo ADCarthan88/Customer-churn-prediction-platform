@@ -1,0 +1,33 @@
+data:
+  raw_data_path: "data/"
+  processed_data_path: "data/processed/"
+  sample_data_file: "customer_data.csv"
+
+model:
+  model_path: "models/"
+  model_file: "churn_model.joblib"
+  test_size: 0.2
+  random_state: 42
+  cross_validation_folds: 5
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+api:
+  host: 0.0.0.0
+  port: 5000
+  debug: true
+
+features:
+  numerical:
+    - tenure
+    - monthly_charges
+    - total_charges
+  categorical:
+    - gender
+    - partner
+    - dependents
+    - phone_service
+    - internet_service
+  target: churn
